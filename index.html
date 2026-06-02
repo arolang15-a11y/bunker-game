@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Генератор персонажа: Бункер</title>
+    <style>
+        body { font-family: sans-serif; background: #2c3e50; color: white; text-align: center; padding: 50px; }
+        .card { background: #34495e; padding: 20px; border-radius: 10px; display: inline-block; min-width: 300px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #e74c3c; color: white; border: none; border-radius: 5px; }
+        h2 { margin-top: 0; }
+    </style>
+</head>
+<body>
+    <h1>Игра «Бункер»</h1>
+    <div class="card" id="card">
+        <p id="result">Нажми кнопку, чтобы создать персонажа</p>
+    </div>
+    <br><br>
+    <button onclick="generate()">Сгенерировать героя</button>
+
+    <script>
+        const stats = {
+            professions: ["Врач", "Инженер", "Учитель", "Повар", "Фермер", "Военный"],
+            hobbies: ["Рыбалка", "Спорт", "Чтение", "Программирование"],
+            baggage: ["Нож", "Аптечка", "Фонарик", "Карта"]
+        };
+        function generate() {
+            const p = stats.professions[Math.floor(Math.random() * stats.professions.length)];
+            const b = stats.baggage[Math.floor(Math.random() * stats.baggage.length)];
+            document.getElementById('result').innerHTML = `<b>Профессия:</b> ${p}<br><b>Багаж:</b> ${b}`;
+        }
+    </script>
+</body>
+</html>
